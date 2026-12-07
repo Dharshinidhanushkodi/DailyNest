@@ -4,7 +4,7 @@ DailyNest is a lightweight, responsive home inventory manager built with **HTML,
 
 ## Live Demo
 
-Add your GitHub Pages URL here after deployment.
+https://dharshinidhanushkodi.github.io/DailyNest/
 
 ## Features
 
