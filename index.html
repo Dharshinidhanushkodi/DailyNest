@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176b55">
+  <title>HomeStock | Smart Grocery & Home Inventory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="HomeStock home">
+        <span class="brand-mark">H</span>
+        <span>Home<span class="brand-accent">Stock</span><small>SMART HOME INVENTORY</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="today-label" id="todayLabel"></span>
+        <button class="btn btn-outline" id="exportBtn" type="button">Export CSV</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">YOUR HOME, IN CONTROL</p>
+          <h1>Know what you have.<br><span>Never run out.</span></h1>
+          <p class="welcome-copy">Keep track of groceries, monitor expiry dates and build your shopping list in one place.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="art-circle"></div><span class="art-bag">🛍️</span><span class="art-leaf">✳</span>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Inventory summary">
+        <article class="stat-card"><div class="stat-icon green">▦</div><div><p>Total items</p><strong id="totalItems">0</strong><small>Different products</small></div></article>
+        <article class="stat-card"><div class="stat-icon orange">!</div><div><p>Low stock</p><strong id="lowStockCount">0</strong><small>Need restocking</small></div></article>
+        <article class="stat-card"><div class="stat-icon red">◷</div><div><p>Expiring soon</p><strong id="expiringCount">0</strong><small>Within 7 days</small></div></article>
+        <article class="stat-card"><div class="stat-icon blue">✓</div><div><p>Shopping list</p><strong id="shoppingCount">0</strong><small>Items to buy</small></div></article>
+      </section>
+
+      <section class="alert-strip" id="alertStrip" hidden>
+        <span class="alert-symbol">!</span>
+        <div><strong>Needs your attention</strong><p id="alertText"></p></div>
+        <button class="text-button" id="viewAlertsBtn" type="button">View items</button>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel inventory-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">YOUR PANTRY</p><h2>Home inventory</h2></div>
+            <button class="btn btn-primary" id="addItemBtn" type="button">＋ Add item</button>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your items..." aria-label="Search inventory"></label>
+            <select id="categoryFilter" aria-label="Filter by category">
+              <option value="all">All categories</option>
+              <option>Vegetables</option><option>Fruits</option><option>Dairy</option>
+              <option>Grains</option><option>Snacks</option><option>Beverages</option>
+              <option>Household</option><option>Personal care</option><option>Other</option>
+            </select>
+            <select id="statusFilter" aria-label="Filter by stock status">
+              <option value="all">All stock</option><option value="low">Low stock</option><option value="good">In stock</option><option value="expired">Expired</option><option value="expiring">Expiring soon</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ITEM</th><th>QUANTITY</th><th>EXPIRY DATE</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
+              <tbody id="inventoryBody"></tbody>
+            </table>
+            <div class="empty-state" id="inventoryEmpty">
+              <div>🧺</div><h3>Your pantry is ready</h3><p>Add your first item to start tracking your home inventory.</p>
+              <button class="btn btn-primary" id="emptyAddBtn" type="button">Add your first item</button>
+            </div>
+          </div>
+          <p class="table-foot" id="inventoryFoot">Showing 0 items</p>
+        </section>
+
+        <aside class="side-column">
+          <section class="panel shopping-panel">
+            <div class="panel-heading compact">
+              <div><p class="eyebrow">DON'T FORGET</p><h2>Shopping list</h2></div>
+              <span class="count-pill" id="shoppingPill">0</span>
+            </div>
+            <form id="shoppingForm" class="shopping-form">
+              <input id="shoppingInput" type="text" maxlength="70" placeholder="Add an item to buy..." aria-label="Shopping item" required>
+              <button class="btn btn-primary" type="submit" aria-label="Add shopping item">＋</button>
+            </form>
+            <ul class="shopping-list" id="shoppingList"></ul>
+            <div class="shopping-empty" id="shoppingEmpty">Your shopping list is clear.</div>
+            <div class="shopping-footer">
+              <button class="text-button" id="clearCompletedBtn" type="button">Clear completed</button>
+              <button class="text-button danger-text" id="clearShoppingBtn" type="button">Clear all</button>
+            </div>
+          </section>
+
+          <section class="panel tips-panel">
+            <div class="tip-icon">✦</div>
+            <h3>Small habit, less waste</h3>
+            <p>Check expiry dates before shopping. Use older items first and add low-stock essentials to your shopping list.</p>
+          </section>
+        </aside>
+      </div>
+      <p class="privacy-note">Your inventory is saved in this browser on this device. No account or server required.</p>
+    </main>
+    <footer>HomeStock · A simple way to manage your home essentials</footer>
+  </div>
+
+  <dialog id="itemDialog" class="item-dialog">
+    <form id="itemForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">PANTRY DETAILS</p><h2 id="dialogTitle">Add inventory item</h2></div><button class="close-btn" id="closeDialogBtn" type="button" aria-label="Close">×</button></div>
+      <input type="hidden" id="itemId">
+      <label>Item name<input id="itemName" type="text" maxlength="70" placeholder="e.g. Basmati rice" required></label>
+      <div class="form-row">
+        <label>Category<select id="itemCategory" required><option>Vegetables</option><option>Fruits</option><option>Dairy</option><option>Grains</option><option>Snacks</option><option>Beverages</option><option>Household</option><option>Personal care</option><option>Other</option></select></label>
+        <label>Unit<select id="itemUnit"><option>pcs</option><option>kg</option><option>g</option><option>L</option><option>ml</option><option>pack</option><option>bottle</option><option>box</option></select></label>
+      </div>
+      <div class="form-row">
+        <label>Current quantity<input id="itemQuantity" type="number" min="0" step="0.01" placeholder="e.g. 2" required></label>
+        <label>Low-stock threshold<input id="itemThreshold" type="number" min="0" step="0.01" value="1" required></label>
+      </div>
+      <label>Expiry date <span class="optional">(optional)</span><input id="itemExpiry" type="date"></label>
+      <p class="form-hint">You'll see a reminder when the item is expired or within 7 days of expiry.</p>
+      <div class="dialog-actions"><button class="btn btn-outline" id="cancelDialogBtn" type="button">Cancel</button><button class="btn btn-primary" type="submit" id="saveItemBtn">Save item</button></div>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
